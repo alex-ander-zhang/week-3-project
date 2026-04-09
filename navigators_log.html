@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Navigator's Log — London to Barbados, 1767</title>
+<style>
+  :root {
+    --color-text-primary: #1c1812;
+    --color-text-secondary: #5a5040;
+    --color-text-tertiary: #9a8a70;
+    --color-text-success: #1a5c1a;
+    --color-text-warning: #7a5a00;
+    --color-text-danger: #8b1515;
+    --color-background-primary: #faf7f2;
+    --color-background-secondary: #f0ece4;
+    --color-background-tertiary: #e5e0d6;
+    --color-background-success: #eaf4ea;
+    --color-background-warning: #fdf5e0;
+    --color-background-danger: #faeaea;
+    --color-border-tertiary: rgba(80,60,20,0.14);
+    --color-border-secondary: rgba(80,60,20,0.26);
+    --color-border-primary: rgba(80,60,20,0.45);
+    --color-border-success: #2a7a2a;
+    --color-border-warning: #c8a000;
+    --color-border-danger: #b83030;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --font-serif: Georgia, 'Times New Roman', serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif;
+    --font-mono: 'Courier New', 'Courier', monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-text-primary: #e8ddc8;
+      --color-text-secondary: #b0a080;
+      --color-text-tertiary: #7a6a50;
+      --color-text-success: #5aaa5a;
+      --color-text-warning: #d4a820;
+      --color-text-danger: #d06060;
+      --color-background-primary: #16130d;
+      --color-background-secondary: #1e1a12;
+      --color-background-tertiary: #28221a;
+      --color-background-success: #102010;
+      --color-background-warning: #201800;
+      --color-background-danger: #1e0808;
+      --color-border-tertiary: rgba(200,168,80,0.12);
+      --color-border-secondary: rgba(200,168,80,0.22);
+      --color-border-primary: rgba(200,168,80,0.40);
+      --color-border-success: #2a6a2a;
+      --color-border-warning: #a08010;
+      --color-border-danger: #8b2020;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #0e0c08;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px 16px 48px;
+  }
+  #root {
+    width: 100%;
+    max-width: 920px;
+    background: var(--color-background-primary);
+    border-radius: 12px;
+    padding: 20px;
+    border: 0.5px solid rgba(200,168,80,0.2);
+  }
+
+  /* ── game styles ── */
+  .ng { font-family: var(--font-serif); color: var(--color-text-primary); position: relative; }
+  .ng * { box-sizing: border-box; }
+  .ng-hdr { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:0.5px solid var(--color-border-tertiary); margin-bottom:12px; }
+  .ng-ht { font-size:17px; font-weight:500; letter-spacing:1px; }
+  .ng-hd { font-size:12px; color:var(--color-text-secondary); font-style:italic; }
+  .ng-hday { font-size:11px; color:var(--color-text-tertiary); font-family:var(--font-mono); }
+  .ng-body { display:flex; gap:14px; align-items:flex-start; }
+  .ng-map { flex-shrink:0; border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-md); overflow:hidden; }
+  .ng-right { flex:1; display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .ng-panel { border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-md); padding:12px; background:var(--color-background-secondary); }
+  .ng-pt { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--color-text-tertiary); margin-bottom:8px; font-family:var(--font-sans); font-weight:500; }
+  .ng-sbar { display:flex; align-items:center; gap:6px; margin-bottom:6px; font-family:var(--font-sans); font-size:11px; }
+  .ng-sbar-l { color:var(--color-text-secondary); width:52px; }
+  .ng-sbar-t { flex:1; height:3px; background:var(--color-border-tertiary); border-radius:2px; }
+  .ng-sbar-f { height:100%; border-radius:2px; transition:width .5s; }
+  .ng-sbar-v { width:28px; text-align:right; color:var(--color-text-tertiary); font-size:10px; }
+  .ng-wx { font-size:12px; color:var(--color-text-secondary); margin-bottom:7px; font-family:var(--font-sans); }
+  .ng-capt { font-style:italic; font-size:13px; line-height:1.6; color:var(--color-text-secondary); border-left:2px solid var(--color-border-secondary); padding-left:8px; margin-top:8px; }
+  .ng-shdr { font-size:12px; font-weight:500; margin-bottom:5px; }
+  .ng-sdesc { font-size:13px; line-height:1.65; margin-bottom:9px; color:var(--color-text-secondary); }
+  .ng-hint { font-size:11px; color:var(--color-text-tertiary); font-family:var(--font-mono); margin-bottom:8px; padding:5px 8px; border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-md); background:var(--color-background-primary); line-height:1.5; }
+  .ng-tbtn { font-size:10px; padding:4px 9px; border:0.5px solid var(--color-border-secondary); border-radius:var(--border-radius-md); background:var(--color-background-primary); color:var(--color-text-secondary); cursor:pointer; margin-right:5px; margin-bottom:6px; font-family:var(--font-sans); }
+  .ng-tbtn:hover { border-color:var(--color-border-primary); color:var(--color-text-primary); }
+  .ng-lbl { font-size:11px; color:var(--color-text-secondary); margin-bottom:3px; font-family:var(--font-sans); }
+  .ng-inp { width:100%; padding:7px 9px; border:0.5px solid var(--color-border-secondary); border-radius:var(--border-radius-md); background:var(--color-background-primary); color:var(--color-text-primary); font-family:var(--font-mono); font-size:14px; outline:none; }
+  .ng-inp:focus { border-color:var(--color-border-primary); }
+  .ng-inp.err { border-color:var(--color-border-danger); }
+  .ng-inp.ok  { border-color:var(--color-border-success); }
+  .ng-sbtn { width:100%; padding:8px; margin-top:7px; border:0.5px solid var(--color-border-secondary); border-radius:var(--border-radius-md); background:var(--color-background-primary); color:var(--color-text-primary); cursor:pointer; font-size:12px; font-family:var(--font-sans); }
+  .ng-sbtn:hover { background:var(--color-background-secondary); }
+  .ng-nbtn { width:100%; padding:8px; margin-top:7px; border:0.5px solid var(--color-border-secondary); border-radius:var(--border-radius-md); background:var(--color-background-secondary); color:var(--color-text-primary); cursor:pointer; font-size:12px; font-family:var(--font-sans); }
+  .ng-nbtn:hover { background:var(--color-background-tertiary); }
+  .ng-fb { margin-top:9px; padding:8px 9px; border-radius:var(--border-radius-md); font-size:12px; line-height:1.5; border:0.5px solid; }
+  .ng-fb.good { border-color:var(--color-border-success); color:var(--color-text-success); background:var(--color-background-success); }
+  .ng-fb.warn { border-color:var(--color-border-warning); color:var(--color-text-warning); background:var(--color-background-warning); }
+  .ng-fb.bad  { border-color:var(--color-border-danger);  color:var(--color-text-danger);  background:var(--color-background-danger); }
+  .ng-dots { display:flex; gap:3px; margin-bottom:9px; }
+  .ng-dot { width:5px; height:5px; border-radius:50%; background:var(--color-border-secondary); }
+  .ng-dot.cur  { background:var(--color-text-primary); }
+  .ng-dot.done { background:var(--color-text-success); }
+  .ng-dr { text-align:center; padding:16px; font-style:italic; color:var(--color-text-tertiary); font-size:13px; }
+  .ng-adv { width:100%; padding:9px; margin-top:10px; border:0.5px solid var(--color-border-primary); border-radius:var(--border-radius-md); background:var(--color-background-primary); color:var(--color-text-primary); cursor:pointer; font-size:13px; font-family:var(--font-sans); }
+  .ng-adv:hover { background:var(--color-background-secondary); }
+  .ng-log { margin-top:12px; }
+  .ng-le { display:flex; gap:7px; align-items:flex-start; padding:4px 0; border-bottom:0.5px solid var(--color-border-tertiary); font-size:12px; }
+  .ng-ldot { width:5px; height:5px; border-radius:50%; margin-top:4px; flex-shrink:0; }
+  .ng-ldot.good { background:var(--color-text-success); }
+  .ng-ldot.warn { background:var(--color-text-warning); }
+  .ng-ldot.bad  { background:var(--color-text-danger); }
+  .ng-ldot.none { background:var(--color-text-tertiary); }
+  .ng-ldate { font-family:var(--font-mono); font-size:10px; color:var(--color-text-tertiary); min-width:68px; }
+  .ng-lnote { color:var(--color-text-secondary); font-style:italic; line-height:1.4; }
+  .ng-tov { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:200; }
+  .ng-tmod { background:var(--color-background-primary); border:0.5px solid var(--color-border-secondary); border-radius:var(--border-radius-lg); padding:18px; max-width:400px; width:90%; max-height:70vh; overflow-y:auto; }
+  .ng-tmod-t { font-size:15px; font-weight:500; margin-bottom:3px; }
+  .ng-tmod-s { font-size:11px; color:var(--color-text-tertiary); margin-bottom:12px; font-style:italic; }
+  .ng-dtbl { width:100%; border-collapse:collapse; font-family:var(--font-mono); font-size:12px; }
+  .ng-dtbl th { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--color-text-tertiary); padding:4px 7px; border-bottom:0.5px solid var(--color-border-tertiary); text-align:left; font-family:var(--font-sans); font-weight:500; }
+  .ng-dtbl td { padding:3px 7px; border-bottom:0.5px solid var(--color-border-tertiary); color:var(--color-text-secondary); }
+  .ng-dtbl tr:hover td { background:var(--color-background-secondary); color:var(--color-text-primary); }
+  .ng-cls { width:100%; padding:7px; margin-top:12px; border:0.5px solid var(--color-border-secondary); border-radius:var(--border-radius-md); background:transparent; color:var(--color-text-secondary); cursor:pointer; font-size:11px; font-family:var(--font-sans); }
+  .ng-cls:hover { background:var(--color-background-secondary); }
+  .ng-title { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:480px; padding:32px 16px; text-align:center; }
+  .ng-title h1 { font-size:28px; font-weight:500; margin-bottom:7px; letter-spacing:1px; }
+  .ng-title .sub { font-size:15px; font-style:italic; color:var(--color-text-secondary); margin-bottom:24px; }
+  .ng-title .divl { width:120px; height:0.5px; background:var(--color-border-secondary); margin:0 auto 22px; }
+  .ng-title .desc { max-width:460px; font-size:13px; line-height:1.8; color:var(--color-text-secondary); margin-bottom:26px; }
+  .ng-cg { width:100%; max-width:440px; margin-bottom:18px; text-align:left; }
+  .ng-cl { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--color-text-tertiary); margin-bottom:7px; font-family:var(--font-sans); font-weight:500; }
+  .ng-cbs { display:flex; gap:7px; }
+  .ng-cb { flex:1; padding:10px; border:0.5px solid var(--color-border-secondary); border-radius:var(--border-radius-md); background:var(--color-background-secondary); color:var(--color-text-secondary); cursor:pointer; text-align:left; transition:all .15s; }
+  .ng-cb:hover { border-color:var(--color-border-primary); color:var(--color-text-primary); }
+  .ng-cb.sel { border-color:var(--color-border-primary); background:var(--color-background-primary); color:var(--color-text-primary); }
+  .ng-cb .ct { font-weight:500; font-size:13px; display:block; margin-bottom:2px; }
+  .ng-cb .cd { font-size:11px; font-style:italic; line-height:1.4; color:var(--color-text-tertiary); }
+  .ng-stbtn { padding:10px 30px; border:0.5px solid var(--color-border-primary); border-radius:var(--border-radius-md); background:var(--color-background-primary); color:var(--color-text-primary); cursor:pointer; font-size:14px; font-family:var(--font-sans); }
+  .ng-stbtn:hover { background:var(--color-background-secondary); }
+  .ng-stbtn:disabled { opacity:.35; cursor:not-allowed; }
+  .ng-res { padding:10px; border:0.5px solid; border-radius:var(--border-radius-md); font-size:13px; line-height:1.5; margin-bottom:7px; }
+  .ng-res.good { border-color:var(--color-border-success); background:var(--color-background-success); color:var(--color-text-success); }
+  .ng-res.warn { border-color:var(--color-border-warning); background:var(--color-background-warning); color:var(--color-text-warning); }
+  .ng-res.bad  { border-color:var(--color-border-danger);  background:var(--color-background-danger);  color:var(--color-text-danger); }
+  .ng-fin { padding:28px 16px; }
+  .ng-fin h1 { font-size:26px; font-weight:500; margin-bottom:6px; letter-spacing:1px; }
+  .ng-fin .sub { font-style:italic; color:var(--color-text-secondary); margin-bottom:22px; font-size:14px; }
+  .ng-sgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0; }
+  .ng-sc { padding:12px; border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-md); text-align:center; background:var(--color-background-secondary); }
+  .ng-sc .sv { font-family:var(--font-mono); font-size:22px; font-weight:500; display:block; }
+  .ng-sc .sl { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--color-text-tertiary); margin-top:3px; display:block; font-family:var(--font-sans); }
+  .ng-rb { padding:9px 24px; border:0.5px solid var(--color-border-secondary); border-radius:var(--border-radius-md); background:var(--color-background-secondary); color:var(--color-text-primary); cursor:pointer; font-size:13px; margin-top:16px; font-family:var(--font-sans); }
+  .ng-rb:hover { border-color:var(--color-border-primary); }
+  .ng-calc-scroll { max-height:300px; overflow-y:auto; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script>
+const {useState, useRef} = React;
+
+const MAP_W=430, MAP_H=300, DAYS=35;
+const START={lon:-0.1,lat:51.5}, DEST={lon:-59.5,lat:13.2};
+const proj=(lon,lat)=>[(((lon+80)/90)*MAP_W),(((65-lat)/60)*MAP_H)];
+
+const T_REFR=[[0,34.5],[5,10.2],[10,5.3],[15,3.5],[20,2.6],[25,2.1],[30,1.7],[35,1.4],[40,1.2],[45,1.0],[50,0.8],[60,0.6],[70,0.4],[80,0.2],[90,0.0]];
+const T_PAR=[[0,57.0],[10,56.1],[20,53.6],[30,49.4],[40,43.7],[50,36.6],[60,28.5],[70,19.5],[80,9.9],[90,0.0]];
+const T_MAY=Array.from({length:70},(_,i)=>[(10+i*0.5),(0.4+i*0.34)]);
+const T_DEC=Array.from({length:35},(_,i)=>+(22.5-i*0.63).toFixed(1));
+
+const COASTS=[
+  [[0,51],[2,52],[1,54],[-1,55],[-3,56],[-5,58],[-6,57],[-4,55],[-3,52],[-5,50],[-3,50],[0,51]],
+  [[-10,51.5],[-6,51.5],[-6,53],[-8,55.3],[-10,54],[-10,51.5]],
+  [[-2,49],[3,44],[2,40],[0,38],[-1,37],[-5,36],[-7,37],[-9,40],[-9,44],[-4,48],[-2,49]],
+  [[-5,36],[0,35],[5,36],[10,37],[10,32],[7,28],[3,24],[0,21],[-3,19],[-8,15],[-15,12],[-17,15],[-17,21],[-12,28],[-8,33],[-5,36]],
+  [[-80,8],[-68,12],[-60,11],[-59.5,13.2],[-61,15],[-65,18],[-68,19],[-72,20],[-74,20],[-78,22],[-80,26],[-80,30],[-76,34],[-74,38],[-70,42],[-65,44],[-60,47]]
+];
+
+const WEATHER=[
+  {t:'storm',icon:'⛈',lbl:'Storm',obs:false,n:0,w:.12},
+  {t:'overcast',icon:'☁',lbl:'Overcast',obs:false,n:0,w:.15},
+  {t:'cloudy',icon:'⛅',lbl:'Cloudy',obs:true,n:.38,w:.28},
+  {t:'hazy',icon:'🌫',lbl:'Hazy',obs:true,n:.18,w:.15},
+  {t:'clear',icon:'☀',lbl:'Clear',obs:true,n:.07,w:.30}
+];
+
+const CAPT={
+  good:["A well-reckoned day. Carry on, navigator.","The men are calm. Your calculations serve us well.","Fine work. We shall make Barbados on schedule.","The Captain nods approvingly at your tables."],
+  warn:["Your figures trouble me. Work more carefully.","I need better accuracy. Our lives depend upon it.","Are you certain of that position? Check your tables.","The helmsman doubts your reckoning. Reassure him."],
+  bad:["God's teeth! You've placed us upon ROCKS! Correct yourself!","WHERE ARE WE?! Fix your calculations this instant!","The men are in a panic. Your reckoning is a catastrophe.","I shall find another navigator if this continues!"],
+  none:["No observations today. We sail by dead reckoning.","The sky is closed to us. Hold course and pray.","Storm holds. The chronometer is all we have now.","Another blind day. God willing we hold our course."]
+};
+
+const LOG_T={
+  good:["Position confirmed. A clean fix.","Tables in agreement. High confidence.","Excellent observation. Position established with certainty."],
+  warn:["Moderate confidence today. Position approximate.","Some interpolation error. Recorded with caution.","Hazy conditions introduced uncertainty into the fix."],
+  bad:["Comparator flagged significant errors. Position unreliable.","Large deviation detected. Today's fix is in doubt.","Errors in calculation. Low confidence recorded."],
+  none:["Dead reckoning only. No celestial fix taken.","Sky obscured. Course maintained by compass and prayer.","Storm day. Position estimated by last known fix."]
+};
+
+const rng=()=>Math.random();
+const noise=m=>(rng()-0.5)*2*m;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pick=arr=>arr[Math.floor(rng()*arr.length)];
+const round=(v,d=2)=>Math.round(v*Math.pow(10,d))/Math.pow(10,d);
+
+const interp=(T,x)=>{
+  for(let i=0;i<T.length-1;i++){
+    const[x0,y0]=T[i],[x1,y1]=T[i+1];
+    if(x>=x0&&x<=x1)return round(y0+(y1-y0)*(x-x0)/(x1-x0));
+  }
+  return x<T[0][0]?T[0][1]:T[T.length-1][1];
+};
+
+const fmtHMS=h=>{
+  const H=Math.floor(h),M=Math.floor((h-H)*60),S=Math.round(((h-H)*60-M)*60);
+  return String(H).padStart(2,'0')+'h '+String(M).padStart(2,'0')+'m '+String(S).padStart(2,'0')+'s';
+};
+
+const getDate=d=>{const n=2+d;return n<=31?n+' July 1767':(n-31)+' Aug 1767';};
+
+const rollWeather=()=>{
+  let r=rng(),c=0;
+  for(const w of WEATHER){c+=w.w;if(r<c)return w;}
+  return WEATHER[4];
+};
+
+const getTruePos=day=>({
+  lon:START.lon+(DEST.lon-START.lon)*(day-1)/DAYS+noise(.22),
+  lat:START.lat+(DEST.lat-START.lat)*(day-1)/DAYS+noise(.13)
+});
+
+const genObs=(day,tp,wn,prevDrift,diff)=>{
+  const lonW=-tp.lon;
+  const newDrift=prevDrift+noise(diff==='1780'?0.9:2.0);
+  const dec=T_DEC[day-1];
+  const sunAlt=round(90-Math.abs(tp.lat-dec)+noise(wn*0.3),1);
+  const chronoTime=round(12.0+lonW/15+newDrift/60+noise(wn/60),4);
+  const moonAlt=round(clamp(22+Math.sin(day*.5)*22+noise(3),12,72),1);
+  const starAlt=round(clamp(28+Math.cos(day*.4)*18+noise(2),12,68),1);
+  const moonRefr=interp(T_REFR,moonAlt);
+  const starRefr=interp(T_REFR,starAlt);
+  const corrMoon=round(moonAlt-moonRefr/60,1);
+  const moonPar=interp(T_PAR,corrMoon);
+  const trueGMT=round(12.0+lonW/15,4);
+  const revMay=T_MAY.map(([d,t])=>[t,d]);
+  const trueCLD=round(interp(revMay,trueGMT),2);
+  const apparentLD=round(trueCLD+moonRefr/60+starRefr/60-moonPar/60+noise(wn*1.5),2);
+  return{chronoTime,sunAlt,dec,moonAlt,starAlt,apparentLD,trueLon:tp.lon,trueLat:tp.lat,trueGMT,trueCLD,moonRefr,starRefr,moonPar,corrMoon,newDrift};
+};
+
+const getSteps=(obs,method)=>{
+  if(!obs)return[];
+  if(method==='chrono')return[
+    {id:'lon',title:'Step I — Longitude from Chronometer',
+     desc:'The chronometer reads <strong>'+fmtHMS(obs.chronoTime)+'</strong> when the sun reaches its highest point. All observations are made at local noon, so local time is 12:00:00.',
+     hint:'Longitude (°W) = (Chronometer time − 12h) × 15',tables:[],label:'Your longitude (°W):',ph:'e.g. 32.5',
+     check:(v,o)=>{const a=parseFloat(v),e=round((o.chronoTime-12)*15);return{a,e,err:Math.abs(a-e)};},
+     grade:err=>err<1?'good':err<3?'warn':'bad',
+     fb:{good:'Comparator concurs. Longitude established with good confidence.',warn:'Comparator notes a discrepancy — within margins, but review your arithmetic.',bad:'Comparator flags large error. Check your chronometer reading carefully.'}},
+    {id:'lat',title:'Step II — Latitude from Noon Sun',
+     desc:'Noon sun altitude: <strong>'+obs.sunAlt+'°</strong>. Solar declination from the Almanac: <strong>'+obs.dec+'°</strong> N.',
+     hint:'Latitude (°N) = 90° − Sun altitude + Solar declination',tables:[],label:'Your latitude (°N):',ph:'e.g. 45.2',
+     check:(v,o)=>{const a=parseFloat(v),e=round(90-o.sunAlt+o.dec);return{a,e,err:Math.abs(a-e)};},
+     grade:err=>err<0.5?'good':err<1.5?'warn':'bad',
+     fb:{good:'Latitude confirmed by comparator.',warn:'Minor discrepancy. Check your declination application.',bad:'Significant error. Review the formula and your declination value.'}}
+  ];
+  return[
+    {id:'moon_refr',title:'Step I — Refraction: Moon',
+     desc:'Observed moon altitude: <strong>'+obs.moonAlt+'°</strong>. Refraction bends light upward, making the moon appear higher than it truly is.',
+     hint:'Consult the Refraction Table for the observed altitude. Enter the correction in arc-minutes.',
+     tables:['refr'],label:'Moon refraction correction (arc-min):',ph:'e.g. 1.7',
+     check:(v,o)=>{const a=parseFloat(v),e=o.moonRefr;return{a,e,err:Math.abs(a-e)};},
+     grade:err=>err<0.3?'good':err<0.8?'warn':'bad',
+     fb:{good:'Refraction correction confirmed.',warn:'Slight interpolation error. Check adjacent table entries.',bad:'Large error — interpolate carefully between table entries.'}},
+    {id:'star_refr',title:'Step II — Refraction: Aldebaran',
+     desc:'Observed altitude of Aldebaran: <strong>'+obs.starAlt+'°</strong>. Apply refraction correction as before.',
+     hint:'Consult the Refraction Table for the star altitude.',
+     tables:['refr'],label:'Star refraction correction (arc-min):',ph:'e.g. 1.0',
+     check:(v,o)=>{const a=parseFloat(v),e=o.starRefr;return{a,e,err:Math.abs(a-e)};},
+     grade:err=>err<0.3?'good':err<0.8?'warn':'bad',
+     fb:{good:'Star refraction confirmed.',warn:'Close, but a marginal difference was noted.',bad:'Re-examine the Refraction Table for this altitude.'}},
+    {id:'moon_par',title:'Step III — Lunar Parallax',
+     desc:'Corrected moon altitude: <strong>'+obs.corrMoon+'°</strong>. The moon is close enough that its observed position shifts depending on the observer\'s location on Earth.',
+     hint:'Consult the Parallax Table using the corrected moon altitude. Enter in arc-minutes.',
+     tables:['par'],label:'Moon parallax correction (arc-min):',ph:'e.g. 49.4',
+     check:(v,o)=>{const a=parseFloat(v),e=o.moonPar;return{a,e,err:Math.abs(a-e)};},
+     grade:err=>err<0.5?'good':err<1.5?'warn':'bad',
+     fb:{good:'Parallax confirmed. Good table work.',warn:'Small interpolation error. This will propagate forward.',bad:'Parallax error is significant — it directly affects the cleared distance.'}},
+    {id:'cleared',title:'Step IV — Clear the Lunar Distance',
+     desc:'Apparent lunar distance (moon to Aldebaran): <strong>'+obs.apparentLD+'°</strong>. Remove atmospheric and observer effects to find the true geometric distance.',
+     hint:'Cleared = Apparent − (Moon Refr ÷ 60) − (Star Refr ÷ 60) + (Moon Parallax ÷ 60). Arc-minutes must be divided by 60 to convert to degrees.',
+     tables:[],label:'Cleared lunar distance (°):',ph:'e.g. 28.4',
+     check:(v,o,prev)=>{
+       const mr=parseFloat(prev.moon_refr)||o.moonRefr,sr=parseFloat(prev.star_refr)||o.starRefr,mp=parseFloat(prev.moon_par)||o.moonPar;
+       const a=parseFloat(v),e=round(o.apparentLD-mr/60-sr/60+mp/60);
+       return{a,e,err:Math.abs(a-e)};},
+     grade:err=>err<0.15?'good':err<0.4?'warn':'bad',
+     fb:{good:'Cleared distance confirmed. Excellent work through all corrections.',warn:'Minor arithmetic error. Close enough — proceed with caution.',bad:'Error in clearing. Check each correction term and conversion from arc-minutes.'}},
+    {id:'gmt',title:"Step V — Greenwich Time from Mayer's Table",
+     desc:'With cleared lunar distance established, find the Greenwich time at which the moon-Aldebaran distance matches your observation.',
+     hint:"Find your cleared distance in Mayer's Table. If it falls between two entries, interpolate. Enter time as decimal hours (e.g. 14.5 = 14h 30m).",
+     tables:['mayer'],label:'Greenwich Mean Time (decimal hours):',ph:'e.g. 14.5',
+     check:(v,o,prev)=>{const cld=parseFloat(prev.cleared)||o.trueCLD;const a=parseFloat(v),e=round(interp(T_MAY,cld));return{a,e,err:Math.abs(a-e)};},
+     grade:err=>err<0.15?'good':err<0.4?'warn':'bad',
+     fb:{good:"Greenwich time confirmed. Admirable table work.",warn:'Interpolation slightly off. This affects your longitude.',bad:'Large GMT error — did you interpolate between entries? This corrupts the longitude.'}},
+    {id:'lon',title:'Step VI — Longitude from Greenwich Time',
+     desc:'You have established Greenwich Mean Time. The observation was made at local noon (12:00:00). The time difference gives longitude.',
+     hint:'Longitude (°W) = (GMT − 12h) × 15°',tables:[],label:'Your longitude (°W):',ph:'e.g. 32.5',
+     check:(v,o,prev)=>{const gmt=parseFloat(prev.gmt)||o.trueGMT;const a=parseFloat(v),e=round((gmt-12)*15);return{a,e,err:Math.abs(a-e)};},
+     grade:err=>err<1?'good':err<3?'warn':'bad',
+     fb:{good:'Longitude derived. The chain of calculation is complete.',warn:'Marginal error — earlier step errors have propagated here.',bad:'Large longitude error. Cumulative errors from earlier steps have compounded.'}},
+    {id:'lat',title:'Step VII — Latitude from Noon Sun',
+     desc:'Noon sun altitude: <strong>'+obs.sunAlt+'°</strong>. Solar declination today: <strong>'+obs.dec+'°</strong> N.',
+     hint:'Latitude (°N) = 90° − Sun altitude + Solar declination',tables:[],label:'Your latitude (°N):',ph:'e.g. 45.2',
+     check:(v,o)=>{const a=parseFloat(v),e=round(90-o.sunAlt+o.dec);return{a,e,err:Math.abs(a-e)};},
+     grade:err=>err<0.5?'good':err<1.5?'warn':'bad',
+     fb:{good:'Latitude confirmed.',warn:'Minor latitude error.',bad:'Significant error. Check your declination value.'}}
+  ];
+};
+
+/* ── Map ── */
+function NavMap({truePos,calcPos,truePath,calcPath,day}){
+  const cD=pts=>pts.map((p,i)=>{const[x,y]=proj(p[0],p[1]);return(i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1);}).join(' ')+'Z';
+  const pD=pts=>pts.map((p,i)=>{const[x,y]=proj(p.lon,p.lat);return(i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1);}).join(' ');
+  const[cx,cy]=calcPos?proj(calcPos.lon,calcPos.lat):proj(START.lon,START.lat);
+  const[tx,ty]=truePos?proj(truePos.lon,truePos.lat):proj(START.lon,START.lat);
+  const[lx,ly]=proj(START.lon,START.lat);
+  const[bx,by]=proj(DEST.lon,DEST.lat);
+  const e=React.createElement;
+  return e('svg',{width:MAP_W,height:MAP_H,style:{display:'block',background:'#0c1928'}},
+    [20,30,40,50,60].map(lat=>{const y=((65-lat)/60)*MAP_H;return e('line',{key:lat,x1:0,y1:y,x2:MAP_W,y2:y,stroke:'#1a2c40',strokeWidth:0.5,strokeDasharray:'3,7'});}),
+    [-60,-40,-20,0].map(lon=>{const x=((lon+80)/90)*MAP_W;return e('line',{key:lon,x1:x,y1:0,x2:x,y2:MAP_H,stroke:'#1a2c40',strokeWidth:0.5,strokeDasharray:'3,7'});}),
+    COASTS.map((pts,i)=>e('path',{key:i,d:cD(pts),fill:i===3?'#221f14':'#1c2818',stroke:'#2a3824',strokeWidth:0.7})),
+    [{n:'Azores',lon:-28,lat:38.5},{n:'Canary Is.',lon:-15.5,lat:28},{n:'C.Verde',lon:-24,lat:16}].map(is=>{
+      const[ix,iy]=proj(is.lon,is.lat);
+      return e('g',{key:is.n},e('circle',{cx:ix,cy:iy,r:2.5,fill:'#2a3824',stroke:'#3a4830',strokeWidth:0.5}),e('text',{x:ix+4,y:iy+3,fill:'#3a4228',fontSize:8,fontFamily:'serif',fontStyle:'italic'},is.n));
+    }),
+    e('line',{x1:lx,y1:ly,x2:bx,y2:by,stroke:'#253522',strokeWidth:0.8,strokeDasharray:'5,7'}),
+    truePath.length>1&&e('path',{d:pD(truePath),fill:'none',stroke:'#2a6a3a',strokeWidth:1,strokeDasharray:'3,5',opacity:0.5}),
+    calcPath.length>1&&e('path',{d:pD(calcPath),fill:'none',stroke:'#b89040',strokeWidth:1.5,opacity:0.45}),
+    e('circle',{cx:lx,cy:ly,r:3.5,fill:'#3a5a7a'}),
+    e('text',{x:lx-4,y:ly-7,fill:'#3a5a7a',fontSize:8,textAnchor:'end',fontFamily:'serif'},'London'),
+    e('circle',{cx:bx,cy:by,r:4.5,fill:'none',stroke:'#3a5a2a',strokeWidth:1.5,strokeDasharray:'2,2'}),
+    e('text',{x:bx+6,y:by+3,fill:'#3a5a2a',fontSize:8,fontFamily:'serif'},'Barbados'),
+    truePos&&day>1&&e('g',null,e('circle',{cx:tx,cy:ty,r:4.5,fill:'none',stroke:'#2a6a3a',strokeWidth:1,opacity:0.6}),e('circle',{cx:tx,cy:ty,r:1.8,fill:'#2a6a3a',opacity:0.7})),
+    truePos&&calcPos&&day>1&&e('line',{x1:tx,y1:ty,x2:cx,y2:cy,stroke:'#8b2020',strokeWidth:0.8,strokeDasharray:'2,4',opacity:0.5}),
+    e('g',{transform:'translate('+cx+','+cy+')'},
+      e('path',{d:'M-9,4 L-6,8 L11,8 L14,4Z',fill:'#c8a84a',opacity:0.9}),
+      e('line',{x1:0,y1:-11,x2:0,y2:4,stroke:'#c8a84a',strokeWidth:1.5}),
+      e('path',{d:'M0,-10 L11,-3 L0,2Z',fill:'#c8a84a',opacity:0.65})
+    ),
+    e('g',{transform:'translate('+(MAP_W-108)+',8)'},
+      e('rect',{width:102,height:40,fill:'rgba(12,25,40,0.88)',stroke:'#1a2c40',strokeWidth:0.5,rx:3}),
+      e('line',{x1:7,y1:13,x2:25,y2:13,stroke:'#c8a84a',strokeWidth:1.5,opacity:0.4}),
+      e('text',{x:29,y:17,fill:'#4a4830',fontSize:8,fontFamily:'serif'},'Your position'),
+      e('line',{x1:7,y1:27,x2:25,y2:27,stroke:'#2a6a3a',strokeWidth:1,strokeDasharray:'3,4',opacity:0.5}),
+      e('text',{x:29,y:31,fill:'#4a4830',fontSize:8,fontFamily:'serif'},'True course')
+    ),
+    e('text',{x:8,y:MAP_H-6,fill:'#182636',fontSize:9,fontFamily:'serif',fontStyle:'italic'},'Atlantic Ocean')
+  );
+}
+
+/* ── Table Modal ── */
+function TableModal({type,onClose}){
+  const info={
+    refr:{t:'Refraction Table',s:'Atmospheric correction — observed altitude → correction (arc-min)',cols:[['alt','Altitude (°)'],['corr','Correction (arc-min)']],data:T_REFR.map(([a,c])=>({alt:a,corr:c}))},
+    par:{t:'Lunar Parallax Table',s:"Observer position correction — corrected moon altitude → correction (arc-min). HP = 57'",cols:[['alt','Altitude (°)'],['corr','Correction (arc-min)']],data:T_PAR.map(([a,c])=>({alt:a,corr:c}))},
+    mayer:{t:"Mayer's Lunar Distance Table",s:'Moon–Aldebaran, summer 1767. Cleared distance → Greenwich time',cols:[['d','Cleared Dist (°)'],['t','GMT (decimal hours)']],data:T_MAY.map(([d,t])=>({d:round(d,1),t:round(t,2)}))}
+  };
+  const{t,s,cols,data}=info[type];
+  const e=React.createElement;
+  return e('div',{className:'ng-tov',onClick:onClose},
+    e('div',{className:'ng-tmod',onClick:ev=>ev.stopPropagation()},
+      e('div',{className:'ng-tmod-t'},t),
+      e('div',{className:'ng-tmod-s'},s),
+      e('table',{className:'ng-dtbl'},
+        e('thead',null,e('tr',null,...cols.map(([k,h])=>e('th',{key:k},h)))),
+        e('tbody',null,...data.map((row,i)=>e('tr',{key:i},...cols.map(([k])=>e('td',{key:k},row[k])))))
+      ),
+      e('button',{className:'ng-cls',onClick:onClose},'Close Table')
+    )
+  );
+}
+
+/* ── Title Screen ── */
+function TitleScreen({onStart}){
+  const[m,setM]=useState(null);
+  const[d,setD]=useState(null);
+  const e=React.createElement;
+  return e('div',{className:'ng-title'},
+    e('h1',null,"The Navigator's Log"),
+    e('div',{className:'sub'},'London to Barbados, July 1767'),
+    e('div',{className:'divl'}),
+    e('div',{className:'desc'},"The British Admiralty has appointed you navigator aboard a merchant vessel. Over 35 days you must determine the ship's position each day using the instruments and tables of 1767. Choose your method of longitude, choose your difficulty, then sail."),
+    e('div',{className:'ng-cg'},
+      e('div',{className:'ng-cl'},'Method of Longitude'),
+      e('div',{className:'ng-cbs'},
+        e('button',{className:'ng-cb'+(m==='chrono'?' sel':''),onClick:()=>setM('chrono')},e('span',{className:'ct'},'Chronometer'),e('span',{className:'cd'},"Compare the ship's clock to Greenwich time. Simpler, but drift is merciless and accumulates daily.")),
+        e('button',{className:'ng-cb'+(m==='lunar'?' sel':''),onClick:()=>setM('lunar')},e('span',{className:'ct'},'Lunar Distance'),e('span',{className:'cd'},"Seven calculation steps through Mayer's tables. One error corrupts all that follows. The harder method."))
+      )
+    ),
+    e('div',{className:'ng-cg'},
+      e('div',{className:'ng-cl'},'Year — Affects Instrument Precision'),
+      e('div',{className:'ng-cbs'},
+        e('button',{className:'ng-cb'+(d==='1765'?' sel':''),onClick:()=>setD('1765')},e('span',{className:'ct'},'1765 — Harder'),e('span',{className:'cd'},'Early Almanac. Greater clock drift. You will suffer for it.')),
+        e('button',{className:'ng-cb'+(d==='1780'?' sel':''),onClick:()=>setD('1780')},e('span',{className:'ct'},'1780 — Easier'),e('span',{className:'cd'},'Refined instruments. Less drift. More experience in the method.'))
+      )
+    ),
+    e('button',{className:'ng-stbtn',disabled:!m||!d,onClick:()=>onStart(m,d)},'Set Sail →')
+  );
+}
+
+/* ── Finale Screen ── */
+function FinaleScreen({truePath,calcPath,errorHistory,shipLog,method,onRestart}){
+  const avg=errorHistory.length?(errorHistory.reduce((a,b)=>a+b,0)/errorHistory.length):0;
+  const mx=errorHistory.length?Math.max(...errorHistory):0;
+  const fp=calcPath[calcPath.length-1];
+  const lonE=fp?Math.abs(fp.lon-DEST.lon).toFixed(1):'?';
+  const rating=avg<2?'Master Navigator':avg<4?'Competent Navigator':avg<7?'Uncertain Navigator':'Dangerously Lost';
+  const FW=560,FH=260;
+  const pf=(lon,lat)=>[(((lon+80)/90)*FW),(((65-lat)/60)*FH)];
+  const tpD=truePath.map((p,i)=>{const[x,y]=pf(p.lon,p.lat);return(i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1);}).join(' ');
+  const cpD=calcPath.map((p,i)=>{const[x,y]=pf(p.lon,p.lat);return(i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1);}).join(' ');
+  const cD2=pts=>pts.map((p,i)=>{const[x,y]=pf(p[0],p[1]);return(i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1);}).join(' ')+'Z';
+  const e=React.createElement;
+  return e('div',{className:'ng-fin'},
+    e('h1',null,'Voyage Complete'),
+    e('div',{className:'sub'},(method==='chrono'?'Chronometer':'Lunar Distance')+' Method — '+rating),
+    e('div',{className:'ng-sgrid'},
+      e('div',{className:'ng-sc'},e('span',{className:'sv'},avg.toFixed(1)+'°'),e('span',{className:'sl'},'Avg Error')),
+      e('div',{className:'ng-sc'},e('span',{className:'sv'},mx.toFixed(1)+'°'),e('span',{className:'sl'},'Worst Fix')),
+      e('div',{className:'ng-sc'},e('span',{className:'sv'},lonE+'°'),e('span',{className:'sl'},'Final Lon Error'))
+    ),
+    e('div',{style:{marginBottom:'14px',border:'0.5px solid var(--color-border-tertiary)',borderRadius:'var(--border-radius-md)',overflow:'hidden'}},
+      e('svg',{width:'100%',viewBox:'0 0 '+FW+' '+FH,style:{display:'block',background:'#0c1928'}},
+        COASTS.map((pts,i)=>e('path',{key:i,d:cD2(pts),fill:i===3?'#221f14':'#1c2818',stroke:'#2a3824',strokeWidth:0.7})),
+        e('path',{d:tpD,fill:'none',stroke:'#2a8a4a',strokeWidth:2,opacity:0.7}),
+        e('path',{d:cpD,fill:'none',stroke:'#c8a84a',strokeWidth:2,opacity:0.7}),
+        e('text',{x:FW/2,y:FH-7,fill:'#555',fontSize:9,fontFamily:'serif',textAnchor:'middle'},'Gold = your course   |   Green = true course')
+      )
+    ),
+    e('div',{className:'ng-pt'},"Ship's Final Log"),
+    ...shipLog.slice(0,5).map((entry,i)=>e('div',{key:i,className:'ng-le'},
+      e('div',{className:'ng-ldot '+entry.quality}),
+      e('div',{className:'ng-ldate'},entry.date),
+      e('div',{className:'ng-lnote'},entry.note)
+    )),
+    e('button',{className:'ng-rb',onClick:onRestart},'Sail Again')
+  );
+}
+
+/* ── Main App ── */
+function App(){
+  const[screen,setScreen]=useState('title');
+  const[method,setMethod]=useState(null);
+  const[difficulty,setDifficulty]=useState(null);
+  const[day,setDay]=useState(1);
+  const[weather,setWeather]=useState(null);
+  const[truePos,setTruePos]=useState(null);
+  const[calcPos,setCalcPos]=useState({...START});
+  const[truePath,setTruePath]=useState([{...START}]);
+  const[calcPath,setCalcPath]=useState([{...START}]);
+  const[drift,setDrift]=useState(0);
+  const[obs,setObs]=useState(null);
+  const[calcStep,setCalcStep]=useState(0);
+  const[prevAns,setPrevAns]=useState({});
+  const[curInp,setCurInp]=useState('');
+  const[stepRes,setStepRes]=useState(null);
+  const[dayDone,setDayDone]=useState(false);
+  const[dayRes,setDayRes]=useState(null);
+  const[morale,setMorale]=useState(100);
+  const[supplies,setSupplies]=useState(100);
+  const[shipLog,setShipLog]=useState([]);
+  const[captMsg,setCaptMsg]=useState('');
+  const[errHist,setErrHist]=useState([]);
+  const[activeTable,setActiveTable]=useState(null);
+  const calcPosRef=useRef({...START});
+  calcPosRef.current=calcPos;
+
+  const setupDay=(dayNum,prevDrift,meth,diff)=>{
+    const w=rollWeather(),tp=getTruePos(dayNum);
+    let newDrift=prevDrift,newObs=null;
+    if(w.obs){newObs=genObs(dayNum,tp,w.n,prevDrift,diff);newDrift=newObs.newDrift;}
+    else{newDrift=prevDrift+noise(1.5);}
+    setWeather(w);setTruePos(tp);setObs(newObs);setDrift(newDrift);
+    setCalcStep(0);setPrevAns({});setCurInp('');setStepRes(null);setDayDone(false);setDayRes(null);setActiveTable(null);
+    if(!w.obs){
+      const cp=calcPosRef.current;
+      const ncp={lon:cp.lon+(DEST.lon-START.lon)/DAYS+noise(.4),lat:cp.lat+(DEST.lat-START.lat)/DAYS+noise(.25)};
+      setCalcPos(ncp);calcPosRef.current=ncp;
+      setCalcPath(p=>[...p,ncp]);setTruePath(p=>[...p,tp]);
+      setErrHist(p=>[...p,round(Math.sqrt(Math.pow(noise(2.5),2)+Math.pow(noise(1.5),2)))]);
+      setMorale(p=>clamp(p-3,10,100));setSupplies(p=>clamp(p-2.5,0,100));
+      setCaptMsg(pick(CAPT.none));
+      setShipLog(p=>[{day:dayNum,date:getDate(dayNum),w:w.lbl,quality:'none',note:pick(LOG_T.none)},...p].slice(0,8));
+      setDayDone(true);
+    }
+    return newDrift;
+  };
+
+  const startGame=(m,d)=>{
+    setMethod(m);setDifficulty(d);setDay(1);
+    const sp={...START};
+    setCalcPos(sp);calcPosRef.current=sp;
+    setTruePath([sp]);setCalcPath([sp]);
+    setDrift(0);setMorale(100);setSupplies(100);setShipLog([]);setErrHist([]);setCaptMsg('');
+    setScreen('game');
+    const w=rollWeather(),tp=getTruePos(1);
+    let nObs=null,nDrift=0;
+    if(w.obs){nObs=genObs(1,tp,w.n,0,d);nDrift=nObs.newDrift;}
+    else{nDrift=noise(1.5);}
+    setWeather(w);setTruePos(tp);setObs(nObs);setDrift(nDrift);
+    if(!w.obs){
+      setCalcPath([sp,sp]);setTruePath([sp,tp]);
+      setCaptMsg(pick(CAPT.none));setShipLog([{day:1,date:getDate(1),w:w.lbl,quality:'none',note:pick(LOG_T.none)}]);setDayDone(true);
+    }
+  };
+
+  const steps=obs?getSteps(obs,method):[];
+  const curStep=steps[calcStep];
+
+  const handleSubmit=()=>{
+    const v=curInp.trim();
+    if(!v||isNaN(parseFloat(v))){setStepRes({quality:'bad',msg:'Please enter a valid number.',a:0,e:0,err:0});return;}
+    const{a,e,err}=curStep.check(v,obs,prevAns);
+    const quality=curStep.grade(err);
+    setPrevAns(p=>({...p,[curStep.id]:v}));
+    setStepRes({quality,msg:curStep.fb[quality],a,e,err});
+  };
+
+  const handleNext=()=>{
+    if(calcStep<steps.length-1){setCalcStep(s=>s+1);setCurInp('');setStepRes(null);}
+    else{
+      const lonV=prevAns.lon,latV=prevAns.lat;
+      if(!lonV||!latV)return;
+      const lonW=parseFloat(lonV),lat=parseFloat(latV),lon=-lonW;
+      const ncp={lon,lat};
+      setCalcPos(ncp);calcPosRef.current=ncp;
+      setCalcPath(p=>[...p,ncp]);setTruePath(p=>[...p,truePos]);
+      const posE=round(Math.sqrt(Math.pow(lon-truePos.lon,2)+Math.pow(lat-truePos.lat,2)));
+      setErrHist(p=>[...p,posE]);
+      const q=posE<1.5?'good':posE<4?'warn':'bad';
+      setMorale(p=>clamp(p+(q==='good'?5:q==='warn'?0:-12),10,100));
+      setSupplies(p=>clamp(p-2.5,0,100));
+      setCaptMsg(pick(CAPT[q]));
+      setShipLog(p=>[{day,date:getDate(day),w:weather?weather.lbl:'',quality:q,note:pick(LOG_T[q])},...p].slice(0,8));
+      setDayRes({quality:q,posE,lon:lonW,lat});setDayDone(true);
+    }
+  };
+
+  const advance=()=>{
+    if(day>=DAYS){setScreen('finale');return;}
+    const nd=day+1;setDay(nd);setupDay(nd,drift,method,difficulty);
+  };
+
+  const e=React.createElement;
+
+  if(screen==='title')return e('div',{className:'ng'},e(TitleScreen,{onStart:startGame}));
+  if(screen==='finale')return e('div',{className:'ng'},e(FinaleScreen,{truePath,calcPath,errorHistory:errHist,shipLog,method,morale,onRestart:()=>setScreen('title')}));
+
+  return e('div',{className:'ng'},
+    e('div',{className:'ng-hdr'},
+      e('span',{className:'ng-ht'},"The Navigator's Log"),
+      e('span',{className:'ng-hd'},getDate(day)),
+      e('span',{className:'ng-hday'},'Day '+day+'/'+DAYS+' · '+(method==='chrono'?'Chronometer':'Lunar Dist.'))
+    ),
+    e('div',{className:'ng-body'},
+      e('div',{className:'ng-map'},e(NavMap,{truePos,calcPos,truePath,calcPath,day})),
+      e('div',{className:'ng-right'},
+        e('div',{className:'ng-panel'},
+          e('div',{className:'ng-pt'},"Ship's Status"),
+          e('div',{className:'ng-wx'},(weather?weather.icon:'')+'  '+(weather?weather.lbl:'')+(weather&&!weather.obs?' — No observations possible':'')),
+          e('div',{className:'ng-sbar'},e('span',{className:'ng-sbar-l'},'Morale'),e('div',{className:'ng-sbar-t'},e('div',{className:'ng-sbar-f',style:{width:morale+'%',background:morale>60?'#2a7a3a':morale>30?'#8a8a10':'#8b1515'}})),e('span',{className:'ng-sbar-v'},Math.round(morale)+'%')),
+          e('div',{className:'ng-sbar'},e('span',{className:'ng-sbar-l'},'Supplies'),e('div',{className:'ng-sbar-t'},e('div',{className:'ng-sbar-f',style:{width:supplies+'%',background:supplies>40?'#2a5a8a':'#8b1515'}})),e('span',{className:'ng-sbar-v'},Math.round(supplies)+'%')),
+          captMsg&&e('div',{className:'ng-capt'},'"'+captMsg+'" — The Captain')
+        ),
+        e('div',{className:'ng-panel',style:{flex:1}},
+          e('div',{className:'ng-pt'},method==='chrono'?'Chronometer Method':'Lunar Distance Method'),
+          e('div',{className:'ng-calc-scroll'},
+            !obs&&dayDone?
+              e('div',{className:'ng-dr'},
+                e('div',null,'No celestial observation possible.'),
+                e('div',{style:{fontSize:'11px',marginTop:'4px'}},'Position estimated by dead reckoning.'),
+                e('button',{className:'ng-adv',onClick:advance},day>=DAYS?'View Voyage Summary →':'Proceed to Day '+(day+1)+' →')
+              ):
+            obs&&!dayDone&&curStep?
+              e('div',null,
+                e('div',{className:'ng-dots'},...steps.map((_,i)=>e('div',{key:i,className:'ng-dot'+(i<calcStep?' done':i===calcStep?' cur':'')}))),
+                e('div',{className:'ng-shdr'},curStep.title),
+                e('div',{className:'ng-sdesc',dangerouslySetInnerHTML:{__html:curStep.desc}}),
+                e('div',{className:'ng-hint'},curStep.hint),
+                ...curStep.tables.map(t=>e('button',{key:t,className:'ng-tbtn',onClick:()=>setActiveTable(t)},t==='refr'?'Open Refraction Table':t==='par'?'Open Parallax Table':"Open Mayer's Table")),
+                e('div',{className:'ng-lbl'},curStep.label),
+                e('input',{className:'ng-inp'+(stepRes?stepRes.quality==='bad'?' err':' ok':''),type:'text',value:curInp,placeholder:curStep.ph,onChange:ev=>setCurInp(ev.target.value),onKeyDown:ev=>{if(ev.key==='Enter'&&!stepRes)handleSubmit();}}),
+                !stepRes?
+                  e('button',{className:'ng-sbtn',onClick:handleSubmit},'Submit to Comparator'):
+                  e('div',null,
+                    e('div',{className:'ng-fb '+stepRes.quality},e('strong',null,'Comparator: '),stepRes.msg,e('div',{style:{marginTop:'3px',fontSize:'11px',opacity:0.85}},'Your answer: '+stepRes.a+'  |  Expected: ≈'+stepRes.e+'  |  Error: '+round(stepRes.err,2))),
+                    e('button',{className:'ng-nbtn',onClick:handleNext},calcStep<steps.length-1?'Next Step ('+(calcStep+2)+'/'+steps.length+') →':'Finalize Day →')
+                  )
+              ):
+            dayDone&&dayRes?
+              e('div',null,
+                e('div',{className:'ng-res '+dayRes.quality},
+                  e('strong',null,'Position Fixed. '),'Total error: '+dayRes.posE.toFixed(1)+'°',
+                  e('div',{style:{fontSize:'12px',marginTop:'3px'}},'Your fix: '+round(dayRes.lon,1)+'°W, '+round(dayRes.lat,1)+'°N'),
+                  dayRes.quality==='good'&&e('div',{style:{marginTop:'3px',fontSize:'12px'}},'A clean fix. The Comparator is satisfied.'),
+                  dayRes.quality==='warn'&&e('div',{style:{marginTop:'3px',fontSize:'12px'}},'Position approximate. Some uncertainty remains.'),
+                  dayRes.quality==='bad'&&e('div',{style:{marginTop:'3px',fontSize:'12px'}},'Significant error. The men are uneasy.')
+                ),
+                e('button',{className:'ng-adv',onClick:advance},day>=DAYS?'View Voyage Summary →':'Proceed to Day '+(day+1)+' →')
+              ):null
+          )
+        )
+      )
+    ),
+    e('div',{className:'ng-log ng-panel'},
+      e('div',{className:'ng-pt'},"Ship's Log"),
+      shipLog.length===0?e('div',{style:{fontSize:'12px',color:'var(--color-text-tertiary)',fontStyle:'italic'}},'No entries yet.'):
+      shipLog.map((entry,i)=>e('div',{key:i,className:'ng-le'},
+        e('div',{className:'ng-ldot '+entry.quality}),
+        e('div',{className:'ng-ldate'},entry.date),
+        e('div',{className:'ng-lnote'},(entry.w?entry.w+' — ':'')+entry.note)
+      ))
+    ),
+    activeTable&&e(TableModal,{type:activeTable,onClose:()=>setActiveTable(null)})
+  );
+}
+
+ReactDOM.render(React.createElement(App), document.getElementById('root'));
+</script>
+</body>
+</html>
